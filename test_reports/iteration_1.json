@@ -1,0 +1,27 @@
+{
+  "summary": "Backend + frontend smoke test for V3 immersive landing page. All backend endpoints healthy, booking flow end-to-end works, all data-testid elements render correctly. Mobile hamburger opens menu with all links visible.",
+  "tested_scope": ["frontend", "backend", "integration"],
+  "passed": [
+    "GET /api/health -> 200 {status:ok, email_enabled:false, admin_email:Admin@thismoment.studio}",
+    "POST /api/bookings (valid) -> 200, returns id, path echoed, email_sent:false as expected (no Resend key)",
+    "POST /api/bookings (missing name/email) -> 422 validation error",
+    "GET /api/bookings -> 200 list sorted desc",
+    "POST /api/analytics/event -> 200 {ok:true, id:...}",
+    "Home page loads with no runtime errors; hero-headline visible",
+    "Nav renders all 4 links + nav-book-cta",
+    "5 service cards render (live-shows, private-events, brand-experiences, music-campaigns, promo-packages)",
+    "Portfolio: 1 featured + 6 tiles render",
+    "4 funnel options render (event, creator, website, custom)",
+    "hero-book-cta scrolls to booking-funnel-section",
+    "Clicking funnel-option-event opens funnel-form",
+    "Form submission -> funnel-success screen displayed with sonner toast 'Received. We'll be in touch within 48 hours.'",
+    "footer-email href = mailto:Admin@thismoment.studio",
+    "Mobile viewport (390px): nav-mobile-toggle visible, opens nav-mobile-menu showing all links + Book The Moment CTA (visual confirmation)"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "RESEND_API_KEY intentionally empty; email_sent:false is expected/correct. Bookings are still stored in Mongo and success UI shown gracefully. No console errors observed. 3D hero renders successfully."
+}
