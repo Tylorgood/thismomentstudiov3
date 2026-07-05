@@ -1,0 +1,96 @@
+{
+  "project_context": {
+    "domain": "Event/Studio/Production",
+    "theme": "Dark Theme",
+    "archetype": "5 (Luxury)",
+    "vibe": "Cinematic, moody, expensive, immersive 3D experience",
+    "goal": "Make thismoment.studio feel less like a website and more like entering a cinematic venue."
+  },
+  "typography": {
+    "font_strategy": "Editorial Future - Wide Display Serif + Geometric Body",
+    "heading_font": "Playfair Display, serif",
+    "body_font": "Outfit, sans-serif",
+    "heading_rules": "Tight letter spacing (tracking-tighter). Use font-light or font-black to break defaults. Max text-6xl for Hero.",
+    "subheading_rules": "Uppercase, small, and wide spacing (tracking-[0.2em]).",
+    "line_heights": "Tight (leading-none) for headers, loose (leading-relaxed) for body.",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&display=swap"
+  },
+  "color_palette": {
+    "base": {
+      "background": "#050505",
+      "surface": "#0a0a0a",
+      "glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B"
+    },
+    "accent": {
+      "primary": "#D4AF37",
+      "glow": "rgba(212, 175, 55, 0.2)",
+      "neon_blue": "#00F0FF"
+    },
+    "rules": "No pure #000000, always use tinted darks. Text contrast must exceed WCAG AA. Glassmorphism must have a 1px border to pop against the dark background."
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-4, p-8, p-12, p-16, p-24, p-32",
+    "hero_layout": "100vh full-screen 3D canvas with transparent HTML UI overlay.",
+    "section_layout": "Scrollytelling flow. Each section maps to a scroll page offset. Content is layered using z-index to overlay the 3D scene.",
+    "grid_strategy": "The 'Tetris' grid for service cards. Assymetry is preferred. High negative space."
+  },
+  "components": {
+    "navigation": "Crystal Glass sticky header: backdrop-blur-xl bg-black/40 border-b border-white/10. Must be legible over 3D background.",
+    "floating_glass_cards": "Glassmorphism surface (bg-white/5 backdrop-blur-xl border-white/10) with framer-motion hover tilt effect, border glow, and revealing a mini visual inside.",
+    "booking_funnel": "Segmented interactive buttons with a 'Tracing Beam' or subtle 'Neumorphic' tactile dark mode feel. Clearly divided paths.",
+    "portfolio_wall": "Simulated 3D video wall using Framer Motion 3D transforms or R3F <Html> components floating in space.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute."
+  },
+  "threejs_strategy": {
+    "libraries": [
+      "@react-three/fiber",
+      "@react-three/drei",
+      "three",
+      "framer-motion"
+    ],
+    "hero_scene": "Fog (<fog>), ambient light, spotlight with volumetric beams. Use Drei's <Text3D> for 'THIS MOMENT' floating logo. Cursor movement slightly offsets camera via useFrame.",
+    "scrollytelling": "Wrap scene in <ScrollControls pages={5} damping={0.2}>. Animate camera position and object rotations based on scroll offset. HTML elements go inside <Scroll html>.",
+    "performance": "Lazy load textures, use low-poly geometries. Wrap heavy components in <Suspense>. Add media queries for 'prefers-reduced-motion' to fallback to static CSS/Images."
+  },
+  "media_urls": {
+    "hero_fallback": {
+      "url": "https://images.unsplash.com/photo-1657208431551-cbf415b8ef26?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxjb25jZXJ0JTIwc3RhZ2UlMjBmb2clMjBsaWdodHN8ZW58MHx8fHwxNzgzMjY4Mzg3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark stage with fog and lights, used if 3D fails to load or for reduced-motion users."
+    },
+    "disco_ball_texture": {
+      "url": "https://images.unsplash.com/photo-1546081614-6f95a437dc2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxkaXNjbyUyMGJhbGwlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODMyNjgzODd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Texture/Reference for the 3D disco/reflection balls in the hero."
+    },
+    "service_live_shows": {
+      "url": "https://images.unsplash.com/photo-1593573969589-c416b9c926de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHw0fHxjb25jZXJ0JTIwc3RhZ2UlMjBmb2clMjBsaWdodHN8ZW58MHx8fHwxNzgzMjY4Mzg3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Mini visual revealed on hover for 'Live Show Production'."
+    },
+    "service_private_events": {
+      "url": "https://images.unsplash.com/photo-1561065270-5c2af775b542?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBwcml2YXRlJTIwZXZlbnQlMjBkaW5uZXJ8ZW58MHx8fHwxNzgzMjY4Mzg3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Mini visual revealed on hover for 'Private Event Design'."
+    },
+    "service_content_brand": {
+      "url": "https://images.unsplash.com/photo-1760404699858-e82e12a266cb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHw0fHx2aWRlbyUyMHdhbGwlMjBpbnN0YWxsYXRpb24lMjBhcnR8ZW58MHx8fHwxNzgzMjY4Mzg3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Mini visual revealed on hover for 'Content + Brand Experiences'."
+    }
+  },
+  "instructions_to_main_agent": [
+    "NOTE: Write all React components in `.jsx` or `.js` files. Do not use `.tsx`.",
+    "Install Three.js dependencies: yarn add @react-three/fiber @react-three/drei three framer-motion lucide-react",
+    "Import the Google Fonts (Outfit and Playfair Display) into your index.css or via link tags in index.html.",
+    "Set up Tailwind configuration to include the custom fonts and color palette.",
+    "Implement the application layout with a fixed <Canvas> spanning the entire viewport background.",
+    "Inside the <Canvas>, implement `<ScrollControls pages={5}>` to manage the scrollytelling timeline.",
+    "Map the 5 scenes requested ('Enter the Moment', 'Live Shows', 'Private Events', 'Content + Brand Experiences', 'Book the Studio') to the scroll offsets in Three.js and HTML overlays.",
+    "Create the 3D Hero environment with fog, volumetric light beams, and a floating 'THIS MOMENT' logo.",
+    "Ensure HTML overlays (like the glass service cards and booking funnel) are wrapped in Drei's `<Scroll html>` or appropriately synced outside the canvas.",
+    "Add hover animations (tilt/glow) to the glass service cards using Framer Motion.",
+    "Ensure mobile responsiveness: collapse complex 3D scenes if performance drops, or ensure the UI remains fully readable over the 3D canvas.",
+    "Include `data-testid` on all buttons, forms, and interactive components."
+  ]
+}
